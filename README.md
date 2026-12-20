@@ -6,7 +6,7 @@ A zero-build, publish-ready interactive 3D Gujarati wedding invitation website f
 - `index.html` — Main website entry point (zero inline SVG icons; 100% PNG assets)
 - `styles.css` — Heritage Jaipur Silk & Royal Kankotri styling & 3D animations
 - `config.js` — Centralized editable text, dates, events, family names & contacts
-- `app.js` — Interactive 3D bi-fold opening, gold-foil scratch card, live countdown, diya lighting, Pushpa Varsha, `.ics` calendar export, and family search
+- `app.js` — Interactive 3D bi-fold opening, gold-foil scratch card, live countdown, diya lighting, Pushpa Varsha, 1-tap Google Calendar daily reminders (starting 5 days before each event), and family search
 - `assets/` — 36 custom high-resolution transparent PNG assets (including authentic calligraphic Ganesha, wax seal, peonies, all 7 ceremony illustrations, petals, and UI icons)
 
 ## Adding Your Wedding Song

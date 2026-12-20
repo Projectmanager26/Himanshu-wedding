@@ -367,6 +367,51 @@
     });
   });
 
+  function buildDailyReminderUrl(ev) {
+    // Starts 5 days before the event and repeats EVERY DAY (6 times total: -5, -4, -3, -2, -1, and Event Day)
+    const y = parseInt(ev.icsStart.slice(0, 4), 10);
+    const m = parseInt(ev.icsStart.slice(4, 6), 10) - 1;
+    const d = parseInt(ev.icsStart.slice(6, 8), 10);
+    const timeStart = ev.icsStart.slice(9);
+    const timeEnd = ev.icsEnd.slice(9);
+
+    const startDate = new Date(Date.UTC(y, m, d - 5));
+    const pad = (n) => String(n).padStart(2, "0");
+    const startDayStr = `${startDate.getUTCFullYear()}${pad(startDate.getUTCMonth() + 1)}${pad(startDate.getUTCDate())}`;
+
+    const datesParam = `${startDayStr}T${timeStart}/${startDayStr}T${timeEnd}`;
+    const title = `${ev.titleGujarati} (${ev.titleEnglish}) — ${CFG.couple.groomGujarati} ♥ ${CFG.couple.brideGujarati}`;
+    const details = [
+      `પટેલ પરિવાર શુભ લગ્ન રિમાઇન્ડર (૫ દિવસ પહેલાથી દરરોજ)`,
+      `અવસર: ${ev.titleGujarati} (${ev.titleEnglish})`,
+      `તારીખ: ${ev.date} (${ev.day})`,
+      `સમય: ${ev.time}`,
+      `વિગત: ${ev.note}`,
+      `સ્થળ: ${CFG.venue.addressGujarati}`
+    ].join("\n");
+
+    const params = new URLSearchParams({
+      action: "TEMPLATE",
+      text: title,
+      dates: datesParam,
+      details: details,
+      location: CFG.venue.addressGujarati,
+      ctz: "Asia/Kolkata",
+      recur: "RRULE:FREQ=DAILY;COUNT=6"
+    });
+    return `https://calendar.google.com/calendar/render?${params.toString()}`;
+  }
+
+  // Wire main Wedding Day 5-day daily reminder button in unlocked Countdown
+  const mainWeddingEvent = CFG.events[CFG.events.length - 1];
+  const weddingRemLink = $("wedding-reminder-link");
+  if (weddingRemLink && mainWeddingEvent) {
+    weddingRemLink.href = buildDailyReminderUrl(mainWeddingEvent);
+    weddingRemLink.addEventListener("click", () => {
+      showToast("Google Calendar ખુલી રહ્યું છે — 'Save' દબાવી ૫ દિવસનું દૈનિક રિમાઇન્ડર સેટ કરો");
+    });
+  }
+
   const modal = $("event-modal");
   function openEventModal(ev) {
     currentEvent = ev;
@@ -377,41 +422,18 @@
     $("modal-date").textContent = `${ev.date} • ${ev.day}`;
     $("modal-time").textContent = ev.time;
     $("modal-note").textContent = ev.note;
+    $("modal-reminder-btn").href = buildDailyReminderUrl(ev);
     modal.classList.add("is-open");
   }
   function closeEventModal() { modal.classList.remove("is-open"); }
 
   $("modal-close-btn").addEventListener("click", closeEventModal);
   $("modal-done-btn").addEventListener("click", closeEventModal);
+  $("modal-reminder-btn").addEventListener("click", () => {
+    showToast("Google Calendar માં 'Save' દબાવી ૫ દિવસનું દૈનિક રિમાઇન્ડર સેટ કરો");
+  });
   modal.addEventListener("click", (e) => { if (e.target === modal) closeEventModal(); });
   window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeEventModal(); });
-
-  $("modal-ics-btn").addEventListener("click", () => {
-    if (!currentEvent) return;
-    const ics = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Patel Parivar//Royal Kankotri//GU",
-      "BEGIN:VEVENT",
-      `DTSTART;TZID=Asia/Kolkata:${currentEvent.icsStart}`,
-      `DTEND;TZID=Asia/Kolkata:${currentEvent.icsEnd}`,
-      `SUMMARY:${currentEvent.titleGujarati} (${currentEvent.titleEnglish}) - Himanshu & Diya Wedding`,
-      `DESCRIPTION:${currentEvent.note}`,
-      `LOCATION:${CFG.venue.addressGujarati}`,
-      "END:VEVENT",
-      "END:VCALENDAR"
-    ].join("\r\n");
-    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${currentEvent.id}.ics`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-    showToast("કેલેન્ડર રિમાઇન્ડર (.ics) ડાઉનલોડ થયું");
-  });
 
   // --- 4. Interactive Sneh Bandhan Family Directory + Live Search ---
   let activeFamilyTab = "snehadhin";
