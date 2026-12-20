@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>પટેલ પરિવાર કંકોત્રી — ચિ. હિમાંશુ ♥ ચિ. દિયા</title>
+  <meta name="description" content="પટેલ પરિવાર (બોડકા, કરજણ, વડોદરા) — ચિ. હિમાંશુ ♥ ચિ. દિયા ના શુભ લગ્નનું શાહી ડિજીટલ આમંત્રણ (૦૨ ફેબ્રુઆરી ૨૦૨૭)." />
+  <link rel="icon" type="image/png" href="assets/ganesh-seal.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Noto+Serif+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background Wedding Song (Add your Song.mp3 inside assets/ folder) -->
+  <audio id="bg-music" src="assets/Song.mp3" loop preload="auto"></audio>
+
+  <!-- 1. INTERACTIVE 3D ROYAL KANKOTRI BI-FOLD SILK OPENING -->
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-label="Royal Wedding Invitation Cover">
+    <button id="skip-intro-btn" class="skip-btn" type="button">Skip</button>
+
+    <div class="kankotri-card-3d">
+      <div class="kankotri-inside">
+        <img src="assets/ganesha.png" alt="Shree Ganesha" class="kankotri-inside-ganesha" />
+        <p style="font-size:13px; color:#1B4D3E; margin-bottom:4px;">|| શ્રી ગણેશાય નમઃ ||</p>
+        <p class="kankotri-inside-names">ચિ. હિમાંશુ ♥ ચિ. દિયા</p>
+        <p class="font-cormorant" style="font-style:italic; color:#C4963F; font-size:18px; margin-top:6px;">
+          પટેલ પરિવારના શુભ લગ્નમાં આપનું હાર્દિક સ્વાગત છે
+        </p>
+      </div>
+
+      <div class="kankotri-flap kankotri-flap-left"></div>
+      <div class="kankotri-flap kankotri-flap-right"></div>
+      <div class="silk-ribbon"></div>
+
+      <div class="kankotri-cover-content">
+        <div class="cover-pill" id="cover-shloka"></div>
+
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <h1 class="cover-couple" id="cover-couple-names"></h1>
+          <button id="wax-seal-btn" class="wax-seal-btn" type="button" aria-label="કંકોત્રી ખોલો">
+            <img src="assets/ganesh-seal.png" alt="Royal Ganesha Wax Seal" />
+          </button>
+          <button id="open-cta-btn" class="open-cta-btn" type="button">
+            કંકોત્રી ખોલો • Open Invitation
+          </button>
+        </div>
+
+        <div class="cover-pill">
+          <div style="font-size:11px; color:#E5C17B;">-: નિમંત્રક :-</div>
+          <div id="cover-nimantrak" style="color:#FFFBF2; font-size:13px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Falling PNG Rose & Gold Petals -->
+  <div id="petal-layer" class="petal-layer" aria-hidden="true"></div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand-btn" data-scroll="mangalya" type="button">
+        <span class="brand-monogram">H♥D</span>
+        <span class="brand-title">પટેલ પરિવાર કંકોત્રી</span>
+      </button>
+
+      <nav class="nav-desktop" aria-label="Main Navigation">
+        <button class="nav-link" data-scroll="mangalya" type="button">લગ્ન માંગલ્ય</button>
+        <button class="nav-link" data-scroll="scratch-date" type="button">શુભ તારીખ</button>
+        <button class="nav-link" data-scroll="events" type="button">માંગલિક અવસરો</button>
+        <button class="nav-link" data-scroll="family" type="button">સ્નેહ બંધન</button>
+        <button class="nav-link" data-scroll="venue" type="button">લગ્નસ્થળ</button>
+      </nav>
+
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle Navigation">
+        <img src="assets/icon-menu.png" alt="Menu" class="ui-icon" />
+      </button>
+    </div>
+
+    <div id="nav-mobile" class="nav-mobile">
+      <button class="nav-link" data-scroll="mangalya" type="button">લગ્ન માંગલ્ય</button>
+      <button class="nav-link" data-scroll="scratch-date" type="button">શુભ તારીખ</button>
+      <button class="nav-link" data-scroll="events" type="button">માંગલિક અવસરો</button>
+      <button class="nav-link" data-scroll="family" type="button">સ્નેહ બંધન</button>
+      <button class="nav-link" data-scroll="venue" type="button">લગ્નસ્થળ</button>
+    </div>
+  </header>
+
+  <!-- 2. HERO & LAGNA MANGALYA (WITH AUTHENTIC GANESHA & INTERACTIVE DIYAS) -->
+  <main>
+    <section id="mangalya" class="hero-section">
+      <img src="assets/floral-peony-left.png" alt="" class="peony-decor peony-left" aria-hidden="true" />
+      <img src="assets/floral-peony-right.png" alt="" class="peony-decor peony-right" aria-hidden="true" />
+
+      <div class="container-narrow reveal">
+        <div id="invocations-row" class="invocations-row"></div>
+
+        <div class="kankotri-arch-card">
+          <!-- Interactive Brass Diyas flanking Authentic Shree Ganesha -->
+          <div class="ganesha-stage">
+            <button class="diya-btn" data-diya="left" type="button" aria-label="દીવો પ્રગટાવો">
+              <img src="assets/icon-diya-off.png" alt="Diya" />
+              <span>દીપ પ્રગટાવો</span>
+            </button>
+
+            <img src="assets/ganesha.png" alt="Shree Ganesha" class="ganesha-hero-img" />
+
+            <button class="diya-btn" data-diya="right" type="button" aria-label="દીવો પ્રગટાવો">
+              <img src="assets/icon-diya-off.png" alt="Diya" />
+              <span>દીપ પ્રગટાવો</span>
+            </button>
+          </div>
+
+          <p class="eyebrow" id="mangalya-eyebrow"></p>
+          <h2 class="section-title" id="mangalya-title"></h2>
+
+          <div id="couple-showcase" class="couple-showcase" title="Tap to shower flowers!">
+            <p class="couple-name" id="groom-name"></p>
+            <div class="heart-divider">
+              <span class="heart-line"></span>
+              <img src="assets/icon-heart.png" alt="Heart" class="heart-img" />
+              <span class="heart-line"></span>
+            </div>
+            <p class="couple-name" id="bride-name"></p>
+          </div>
+
+          <img src="assets/mandala-divider.png" alt="" class="mandala-divider-img" aria-hidden="true" />
+          <p class="mangalya-body" id="mangalya-text"></p>
+
+          <div class="tap-hint">
+            <img src="assets/icon-sparkles.png" alt="" class="ui-icon-sm" />
+            <span>દીવા પર ટચ કરી શુભ દીપ પ્રાગટ્ય કરો અથવા નામ પર ટચ કરી પુષ્પ વર્ષા કરો</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE GOLD-FOIL SCRATCH CARD & AUTO-START COUNTDOWN -->
+    <section id="scratch-date" class="silk-band">
+      <div class="container-narrow reveal">
+        <p class="eyebrow">Save The Royal Date</p>
+        <h2 class="section-title">શુભ લગ્ન તારીખ &amp; કાઉન્ટડાઉન</h2>
+        <p style="font-size:14px; color:rgba(110,25,43,0.82); margin-top:6px;">
+          શુભ લગ્ન તારીખ જાણવા સોનેરી આવરણ પર ઘસો • Scratch Gold Foil to Reveal Date
+        </p>
+
+        <div class="scratch-wrapper">
+          <div class="scratch-underneath">
+            <span class="scratch-badge">
+              <img src="assets/icon-sparkles.png" alt="" class="ui-icon-sm" />
+              Shubh Vivah
+            </span>
+            <p class="revealed-date-guj" id="revealed-date-guj"></p>
+            <p class="revealed-date-eng" id="revealed-date-eng"></p>
+            <p class="revealed-samvat" id="revealed-samvat"></p>
+          </div>
+          <canvas id="scratch-canvas" width="440" height="186"></canvas>
+        </div>
+
+        <div id="scratch-controls" class="scratch-controls">
+          <button id="quick-reveal-btn" class="btn-maroon font-cinzel" type="button" style="letter-spacing:0.14em; font-size:12px;">
+            Quick Reveal
+          </button>
+          <span id="scratch-pct" style="font-size:12.5px; color:#1B4D3E; font-weight:600;"></span>
+        </div>
+
+        <div class="countdown-box">
+          <div id="countdown-locked" class="countdown-locked">
+            <img src="assets/icon-lock.png" alt="" class="ui-icon" />
+            <span>તારીખ ખોલતા જ કાઉન્ટડાઉન શરૂ થશે</span>
+          </div>
+
+          <div id="countdown-unlocked" class="countdown-unlocked">
+            <div style="display:inline-flex; align-items:center; gap:8px; font-size:12px; color:#1B4D3E; letter-spacing:0.18em;" class="font-cinzel">
+              <img src="assets/icon-unlock.png" alt="" class="ui-icon" />
+              COUNTDOWN UNLOCKED • JAAN PRASTHAN
+            </div>
+            <div class="countdown-grid">
+              <div class="time-tile">
+                <div class="time-num" id="cd-days">00</div>
+                <div class="time-eng">Days</div>
+                <div class="time-guj">દિવસ</div>
+              </div>
+              <div class="time-tile">
+                <div class="time-num" id="cd-hours">00</div>
+                <div class="time-eng">Hours</div>
+                <div class="time-guj">કલાક</div>
+              </div>
+              <div class="time-tile">
+                <div class="time-num" id="cd-minutes">00</div>
+                <div class="time-eng">Minutes</div>
+                <div class="time-guj">મિનિટ</div>
+              </div>
+              <div class="time-tile">
+                <div class="time-num" id="cd-seconds">00</div>
+                <div class="time-eng">Seconds</div>
+                <div class="time-guj">સેકન્ડ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MANGALIK AVSARO (7 INTERACTIVE ROYAL ARCHES) -->
+    <section id="events" class="ivory-band">
+      <div class="container-wide reveal">
+        <div style="text-align:center;">
+          <p class="eyebrow">Mangalik Avsaro</p>
+          <h2 class="section-title">માંગલિક અવસરો</h2>
+          <p class="font-cormorant" style="font-style:italic; font-size:18px; color:rgba(110,25,43,0.8); margin-top:4px;">
+            દરેક અવસરની સંપૂર્ણ વિગત અને કેલેન્ડર રિમાઇન્ડર માટે કાર્ડ પર ટચ કરો
+          </p>
+        </div>
+
+        <div id="event-filters" class="filter-pills">
+          <button class="pill-btn is-active" data-day="all" type="button">બધા અવસરો (૭)</button>
+          <button class="pill-btn" data-day="day1" type="button">૩૧ જાન્યુ (રવિ)</button>
+          <button class="pill-btn" data-day="day2" type="button">૦૧ ફેબ્રુ (સોમ)</button>
+          <button class="pill-btn" data-day="day3" type="button">૦૨ ફેબ્રુ (મંગળ)</button>
+        </div>
+
+        <div id="events-grid" class="events-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. SNEH BANDHAN (INTERACTIVE FAMILY DIRECTORY + SEARCH) -->
+    <section id="family" class="silk-band">
+      <div class="container-wide reveal">
+        <p class="eyebrow">Sneh Bandhan</p>
+        <h2 class="section-title">સ્નેહ બંધન</h2>
+
+        <div id="family-tabs" class="filter-pills" style="margin-top:20px;">
+          <button class="pill-btn" data-tab="nimantrak" type="button">નિમંત્રક</button>
+          <button class="pill-btn is-active" data-tab="snehadhin" type="button">લિ. સ્નેહાધિન</button>
+          <button class="pill-btn" data-tab="darshanabhilashi" type="button">લિ. દર્શનાભિલાષી</button>
+          <button class="pill-btn" data-tab="tahuko" type="button">મીઠો ટહુકો</button>
+        </div>
+
+        <div class="family-panel">
+          <div id="family-search-wrap" class="family-search-wrap">
+            <img src="assets/icon-search.png" alt="Search" />
+            <input id="family-search-input" class="family-search-input" type="text" placeholder="પરિવારના સભ્યનું નામ શોધો..." />
+          </div>
+          <div id="family-content"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. NAMRA NIVEDAN & ROYAL VENUE -->
+    <section id="venue" class="ivory-band">
+      <div class="container-narrow reveal">
+        <!-- Namra Nivedan -->
+        <div class="royal-box">
+          <h2 class="section-title" id="nivedan-title" style="font-size:1.75rem;"></h2>
+          <p id="nivedan-text" style="margin-top:12px; font-size:15.5px; line-height:1.9;"></p>
+          <div class="action-row">
+            <a id="wa-reply-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-emerald">
+              <img src="assets/icon-whatsapp.png" alt="WhatsApp" class="ui-icon-lg" />
+              <span>&apos;હા / ઓકે&apos; વોટ્સએપ રિપ્લાય આપો</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Venue & Contacts -->
+        <div class="royal-box">
+          <img src="assets/icon-location.png" alt="Location" style="width:46px; height:46px; margin:0 auto 10px;" />
+          <h2 class="section-title" id="venue-title" style="font-size:1.75rem;"></h2>
+          <p id="venue-address" style="margin-top:10px; font-size:17px; font-weight:600; color:#3F1D24;"></p>
+
+          <div class="action-row">
+            <a id="maps-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-maroon font-cinzel" style="font-size:12px; letter-spacing:0.12em;">
+              <img src="assets/icon-directions.png" alt="" class="ui-icon" />
+              <span>Open in Google Maps</span>
+            </a>
+
+            <button id="copy-address-btn" class="btn-outline-gold font-cinzel" type="button" style="font-size:12px; letter-spacing:0.12em;">
+              <img src="assets/icon-copy.png" alt="" class="ui-icon" />
+              <span>Copy Address</span>
+            </button>
+          </div>
+
+          <div id="contacts-row" class="contacts-row"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Royal Footer -->
+  <footer class="site-footer">
+    <p id="footer-names" style="font-size:1.55rem; font-weight:700;"></p>
+    <p id="footer-date" style="color:#F6E2B3; font-size:14px; margin-top:4px;"></p>
+    <p class="font-cinzel" style="font-size:11px; letter-spacing:0.25em; color:#E8C5C1; margin-top:12px; text-transform:uppercase;">
+      Patel Parivar • Bodka, Karjan, Vadodara
+    </p>
+  </footer>
+
+  <!-- Event Details Modal -->
+  <div id="event-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title-guj">
+    <div class="modal-arch" id="modal-arch">
+      <button id="modal-close-btn" class="modal-close" type="button" aria-label="Close">
+        <img src="assets/icon-close.png" alt="Close" />
+      </button>
+      <img id="modal-art" src="" alt="" class="modal-art" />
+      <p id="modal-title-eng" class="eyebrow"></p>
+      <h3 id="modal-title-guj" class="section-title" style="font-size:1.8rem;"></h3>
+
+      <div class="modal-info-box">
+        <div class="modal-info-line" style="font-weight:700; color:#6E192B;">
+          <img src="assets/icon-calendar.png" alt="" class="ui-icon" />
+          <span id="modal-date"></span>
+        </div>
+        <div class="modal-info-line" style="color:#1B4D3E; font-weight:600;">
+          <img src="assets/icon-clock.png" alt="" class="ui-icon" />
+          <span id="modal-time"></span>
+        </div>
+        <p id="modal-note" style="font-size:14px; color:#3F1D24; margin-top:4px;"></p>
+      </div>
+
+      <div class="action-row" style="margin-top:20px;">
+        <button id="modal-ics-btn" class="btn-emerald" type="button" style="padding:10px 20px; font-size:13px;">
+          <img src="assets/icon-download.png" alt="" class="ui-icon" />
+          <span>Save to Calendar</span>
+        </button>
+        <button id="modal-done-btn" class="btn-outline-gold font-cinzel" type="button" style="font-size:11.5px; letter-spacing:0.16em;">
+          CLOSE
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Interactive Dock: Music (assets/Song.mp3) + Pushpa Varsha + Petals Toggle -->
+  <div class="floating-dock" aria-label="Interactive Controls">
+    <div id="eq-bars" class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+    <button id="music-toggle-btn" class="dock-btn" type="button" title="Play / Pause assets/Song.mp3">
+      <img id="music-icon" src="assets/icon-music-off.png" alt="Music" />
+    </button>
+    <button id="shower-btn" class="dock-btn" type="button" title="પુષ્પ વર્ષા (Shower Blessings)">
+      <img src="assets/icon-flower-shower.png" alt="Shower Flowers" />
+      <span id="blessing-count" class="blessing-badge">0</span>
+    </button>
+    <button id="petals-toggle-btn" class="dock-btn" type="button" title="Toggle Falling Petals">
+      <img src="assets/icon-wind.png" alt="Toggle Motion" />
+    </button>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <img src="assets/icon-check.png" alt="" class="ui-icon" />
+    <span id="toast-msg"></span>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
